@@ -12,7 +12,6 @@ def detect_account_lockout(events):
                 "severity": "Medium",
                 "targeted_user": username,
                 "actor": actor,
-                "caller_computer": event.get("caller_computer"),
                 "timestamp": timestamp,
                 "description": f"Active Directory user account lockout detected."
             }
