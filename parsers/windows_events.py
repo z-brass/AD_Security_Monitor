@@ -28,7 +28,8 @@ def parse_event(root):
         "actor": event_data.get("SubjectUserName"),
         "source_ip": event_data.get("IpAddress"),
         "status": event_data.get("Status"),
-        "service_name": event_data.get("ServiceName")
+        "service_name": event_data.get("ServiceName"),
+        "caller_computer": event_data.get("CallerComputerName")
     }
 
 ## ET.parse(file_path) reads the XML file and returns the XML tree as an object

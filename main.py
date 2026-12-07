@@ -29,20 +29,25 @@ def display_alert(alert):
         print(f"Created Account: {alert['targeted_user']}")
         print(f"Created By: {alert['actor']}")
         print(f"Timestamp: {alert['timestamp']}")
+        print(f"Description: {alert['description']}")
 
-    print(f"Description: {alert['description']}")
+    elif alert["rule"] == "AUTH-003":
+        print(f"Targeted User: {alert['targeted_user']}")
+        print(f"Actor: {alert['actor']}")
+        print(f"Timestamp: {alert['timestamp']}")
+        print(f"Description: {alert['description']}")
 
 
 def main():
     events = parse_file(FILE_PATH)
 
-    # Run both detection rules
+    # Run AUTH detection rules
     brute_force_alerts = detect_brute_force(events)
     account_creation_alerts = detect_account_creation(events)
     account_lockout_alerts = detect_account_lockout(events)
 
     # Combine the results
-    alerts = brute_force_alerts + account_creation_alerts
+    alerts = brute_force_alerts + account_creation_alerts + account_lockout_alerts
 
     print(f"Events analyzed: {len(events)}")
     print(f"Alerts generated: {len(alerts)}")
