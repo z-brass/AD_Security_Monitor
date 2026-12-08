@@ -31,7 +31,7 @@ def parse_event(root):
         "service_name": event_data.get("ServiceName"),
         ## AUTH-004
         "member_name": event_data.get("MemberName"),
-        "target_username": event_data.get("TargetUserName")
+        "group_name": event_data.get("TargetUserName")
     }
 
 ## ET.parse(file_path) reads the XML file and returns the XML tree as an object

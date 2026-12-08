@@ -4,6 +4,7 @@ from parsers.windows_events import parse_file
 from detection.brute_force import detect_brute_force
 from detection.account_creation import detect_account_creation
 from detection.account_lockout import detect_account_lockout
+from detection.group_membership import detect_group_membership
 
 #print("Project directory:", BASE_DIR)
 #print("Sample events file path:", FILE_PATH)
@@ -37,6 +38,14 @@ def display_alert(alert):
         print(f"Timestamp: {alert['timestamp']}")
         print(f"Description: {alert['description']}")
 
+    elif alert["rule"] == "AUTH-004":
+        print(f"Targeted User: {alert['targeted_user']}")
+        print(f"Targeted Group: {alert['targeted_group']}")
+        print(f"Actor: {alert['actor']}")
+        print(f"Event ID: {alert['event_id']}")
+        print(f"Timestamp: {alert['timestamp']}")
+        print(f"Description: {alert['description']}")
+
 
 def main():
     events = parse_file(FILE_PATH)
@@ -45,10 +54,16 @@ def main():
     brute_force_alerts = detect_brute_force(events)
     account_creation_alerts = detect_account_creation(events)
     account_lockout_alerts = detect_account_lockout(events)
+    group_membership_alerts = detect_group_membership(events)
 
     # Combine the results
-    alerts = brute_force_alerts + account_creation_alerts + account_lockout_alerts
-
+    alerts = (
+        brute_force_alerts
+        + account_creation_alerts 
+        + account_lockout_alerts 
+        + group_membership_alerts
+    )
+    
     print(f"Events analyzed: {len(events)}")
     print(f"Alerts generated: {len(alerts)}")
 
