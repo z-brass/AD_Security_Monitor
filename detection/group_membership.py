@@ -40,7 +40,6 @@ def detect_group_membership(events):
                 "timestamp": timestamp,
                 "description": (
                     "Account added to privileged Active Directory group. "
-                    "Potential security risk or unauthorized access attempt."
                 )
             }
             alerts.append(alert)

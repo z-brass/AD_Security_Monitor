@@ -5,6 +5,7 @@ from detection.brute_force import detect_brute_force
 from detection.account_creation import detect_account_creation
 from detection.account_lockout import detect_account_lockout
 from detection.group_membership import detect_group_membership
+from detection.successful_logon import detect_successful_logon
 
 #print("Project directory:", BASE_DIR)
 #print("Sample events file path:", FILE_PATH)
@@ -46,6 +47,13 @@ def display_alert(alert):
         print(f"Timestamp: {alert['timestamp']}")
         print(f"Description: {alert['description']}")
 
+    elif alert["rule"] == "AUTH-005":
+        print(f"Username: {alert['username']}")
+        print(f"Source IP: {alert['source_ip']}")
+        print(f"Logon Type: {alert['logon_type']}")
+        print(f"Workstation: {alert['workstation']}")
+        print(f"Description: {alert['description']}")
+
 
 def main():
     events = parse_file(FILE_PATH)
@@ -55,6 +63,7 @@ def main():
     account_creation_alerts = detect_account_creation(events)
     account_lockout_alerts = detect_account_lockout(events)
     group_membership_alerts = detect_group_membership(events)
+    successful_logon_alerts = detect_successful_logon(events)
 
     # Combine the results
     alerts = (
@@ -62,8 +71,9 @@ def main():
         + account_creation_alerts 
         + account_lockout_alerts 
         + group_membership_alerts
+        + successful_logon_alerts
     )
-    
+
     print(f"Events analyzed: {len(events)}")
     print(f"Alerts generated: {len(alerts)}")
 
